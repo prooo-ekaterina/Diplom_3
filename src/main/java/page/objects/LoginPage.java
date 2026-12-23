@@ -65,15 +65,9 @@ public class LoginPage {
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", signUpLoginButtonElement);
     }
 
-
-    @Step("Получить локатор поля 'Email'")
-    public By getEmailLoginLocator() {
-        return emailLoginField;
-    }
-
-    @Step("Получить локатор кнопки 'Войти'")
-    public By getEnterButtonLocator() {
-        return enterLoginButton;
+    @Step("Подождить отображения URL с /login — страница логина загружена")
+    public void waitForLoginUrl() {
+        wait.until(ExpectedConditions.urlContains("/login"));
     }
 
 }

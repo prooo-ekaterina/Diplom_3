@@ -18,17 +18,17 @@ public class ProfilePage {
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
-    private final By login_field = By.name("name");
+    private final By loginField = By.name("name");
 
 
     @Step("Получить email из поля 'Логин'")
     public String getLoginValue() {
-        wait.until(ExpectedConditions.visibilityOfElementLocated(login_field));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(loginField));
         wait.until(d -> {
-            String val = d.findElement(login_field).getAttribute("value");
+            String val = d.findElement(loginField).getAttribute("value");
             return val != null && !val.isEmpty();
         });
-        return driver.findElement(login_field).getAttribute("value").trim();
+        return driver.findElement(loginField).getAttribute("value").trim();
     }
 
 }

@@ -3,13 +3,9 @@ import jdk.jfr.Description;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import page.objects.*;
 
 import static org.junit.Assert.*;
-
-import java.time.Duration;
 
 import static data.TestData.*;
 
@@ -18,14 +14,12 @@ public class SignUpTest extends BaseTest {
     private SignUpPage signUpPage;
     private LoginPage loginPage;
     private ProfilePage profilePage;
-    private WebDriverWait wait;
 
     @Before
     public void setUp() {
         loginPage = new LoginPage(driver);
         signUpPage = new SignUpPage(driver);
         profilePage = new ProfilePage(driver);
-        wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
     @After
@@ -45,11 +39,9 @@ public class SignUpTest extends BaseTest {
         signUpPage.setEmailField(EMAIL);
         signUpPage.setPasswordField(PASSWORD);
         signUpPage.clickSignUpButton();
-        wait.until(ExpectedConditions.urlContains("/login"));
-        wait.until(ExpectedConditions.elementToBeClickable(loginPage.getEmailLoginLocator()));
+        loginPage.waitForLoginUrl();
         loginPage.setEmailLoginField(EMAIL);
         loginPage.setPasswordLoginField(PASSWORD);
-        wait.until(ExpectedConditions.elementToBeClickable(loginPage.getEnterButtonLocator()));
         loginPage.clickEnterLoginButton();
         mainPage.clickProfileButton();
         assertEquals("Email на странице профиля совпадает с email при регистрации",
